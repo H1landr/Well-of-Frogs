@@ -567,9 +567,9 @@
     <p class="lede">The table's deviations from core OSE, its additions, and the interpretations it plays by. Core procedures are assumed unless a rule appears here.</p>
     <p class="meta">
       <span class="pill">active</span>
-      <span>updated 2026-11-08</span>
+      <span>updated 2026-12-06</span>
       <span class="sep"></span>
-      <span>20 rules</span>
+      <span>21 rules</span>
     </p>
   </header>
 
@@ -581,7 +581,7 @@
 
       <section id="register">
         <h2>The register</h2>
-        <p>Twenty numbered rules, all currently active. The scope column says where each one bites.</p>
+        <p>Twenty-one numbered rules, all currently active. The scope column says where each one bites.</p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -608,6 +608,7 @@
               <tr><td><a href="#hr-18">HR-18</a></td><td>Set for Charge</td><td>Combat and weapons</td><td><span class="pill">active</span></td></tr>
               <tr><td><a href="#hr-19">HR-19</a></td><td>Firing into Melee</td><td>Combat</td><td><span class="pill">active</span></td></tr>
               <tr><td><a href="#hr-20">HR-20</a></td><td>Blindness and Total Darkness</td><td>Combat and saves</td><td><span class="pill">active</span></td></tr>
+              <tr><td><a href="#hr-21">HR-21</a></td><td>Holding Breath</td><td>Exploration and hazards</td><td><span class="pill">active</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -769,6 +770,38 @@
             <span>The full expanded list. Opens in a new window.</span>
           </span>
         </a>
+
+        <h3 id="hr-21"><span class="rule-id">HR-21</span>Holding Breath</h3>
+        <p>A character can hold their breath for a number of rounds equal to a quarter of their CON, rounded down.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">CON</th><th scope="col" class="num">Rounds held</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>4 to 7</td><td class="num"><code>1</code></td></tr>
+              <tr><td>8 to 11</td><td class="num"><code>2</code></td></tr>
+              <tr><td>12 to 15</td><td class="num"><code>3</code></td></tr>
+              <tr><td>16 to 19</td><td class="num"><code>4</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A CON of 3 or less leaves nothing to hold on to, so such a character begins drowning at once. The rule does not say so; that is arithmetic, not a ruling.</p>
+        <p>After that, every round spent under the water does drowning damage: <code>1 hp</code> plus <code>1</code> per round since the limit was passed. The first round past the limit does <code>2 hp</code>, the second <code>3 hp</code>, the third <code>4 hp</code>, and so on.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Rounds past the CON limit</th><th scope="col" class="num">Damage that round</th><th scope="col" class="num">Total so far</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="num"><code>2 hp</code></td><td class="num"><code>2 hp</code></td></tr>
+              <tr><td>2</td><td class="num"><code>3 hp</code></td><td class="num"><code>5 hp</code></td></tr>
+              <tr><td>3</td><td class="num"><code>4 hp</code></td><td class="num"><code>9 hp</code></td></tr>
+              <tr><td>4</td><td class="num"><code>5 hp</code></td><td class="num"><code>14 hp</code></td></tr>
+              <tr><td>5</td><td class="num"><code>6 hp</code></td><td class="num"><code>20 hp</code></td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="classes">
