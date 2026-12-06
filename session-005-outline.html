@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 5: The Frog in the Well · The Well of Frogs</title>
+<style>
+  :root {
+    --paper: #f4ecda;
+    --paper-2: #fbf7ec;
+    --ink: #241d14;
+    --ink-soft: #5f5342;
+    --rule: #d9c9a9;
+    --accent: #6b3a26;
+    --accent-2: #3f5b43;
+    --gold: #9a7228;
+    --wash: rgba(107, 58, 38, 0.035);
+    --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 24px 48px -36px rgba(60, 40, 20, 0.5);
+    --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(255, 252, 240, 0.85), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(154, 114, 40, 0.07), transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 28px 72px;
+  }
+
+  /* Masthead */
+
+  .masthead {
+    max-width: 780px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .lede {
+    margin: 18px 0 0;
+    max-width: 66ch;
+    font-size: 1.04rem;
+    color: var(--ink-soft);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 18px 0 0;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .meta .sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .pill {
+    padding: 2px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    background: rgba(63, 91, 67, 0.06);
+  }
+
+  .notice {
+    margin: 26px 0 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Layout */
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 780px) 240px;
+    gap: 64px;
+    justify-content: space-between;
+    padding-top: 40px;
+  }
+
+  main { min-width: 0; }
+
+  /* Contents */
+
+  .toc {
+    align-self: start;
+    position: sticky;
+    top: 28px;
+    font-family: var(--sans);
+  }
+
+  .toc h2 {
+    margin: 0 0 12px;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    margin: 0;
+    padding: 6px 0 6px 26px;
+    position: relative;
+    border-bottom: 1px solid rgba(217, 201, 169, 0.45);
+  }
+
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 7px;
+    font-size: 10.5px;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc a { color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+
+  .toc .top {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+  }
+
+  /* Sections */
+
+  section { scroll-margin-top: 24px; }
+
+  h2 {
+    margin: 56px 0 0;
+    padding: 0 0 8px 14px;
+    border-left: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.52rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    margin: 34px 0 8px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.005em;
+  }
+
+  p { margin: 14px 0; max-width: 68ch; }
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover { color: var(--gold); }
+
+  ul { margin: 14px 0; padding-left: 1.15rem; }
+  li { margin: 6px 0; max-width: 66ch; }
+  li::marker { color: var(--gold); }
+
+  /* Scene chips */
+
+  .scene-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0 6px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+  }
+
+  .scene-nav a {
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .scene-nav a:hover { color: var(--accent); border-color: var(--gold); }
+
+  /* Tables */
+
+  .table-wrap {
+    margin: 18px 0 26px;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  th, td {
+    padding: 9px 13px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(217, 201, 169, 0.55);
+  }
+
+  thead th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody tr:nth-child(even) { background: var(--wash); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  td:first-child { font-weight: 600; color: var(--ink); }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tr.total td {
+    font-weight: 700;
+    border-top: 2px solid var(--rule);
+    background: rgba(154, 114, 40, 0.06);
+  }
+
+  /* Footer */
+
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  footer p { margin: 0; max-width: 70ch; }
+
+  /* Responsive */
+
+  @media (max-width: 980px) {
+    .page { padding: 32px 20px 56px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 28px; }
+    .toc { position: static; order: -1; padding: 0 0 28px; }
+    .toc ol { columns: 2; column-gap: 28px; }
+    .masthead { max-width: none; }
+  }
+
+  @media (max-width: 560px) {
+    .toc ol { columns: 1; }
+    h2 { margin-top: 42px; }
+  }
+
+  /* Print */
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .toc, .notice { display: none; }
+    .table-wrap { box-shadow: none; }
+    th, td, tr { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+    h2 { break-after: avoid; }
+  }
+
+  /* Dark */
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14110c;
+      --paper-2: #1c1811;
+      --ink: #e9e0ca;
+      --ink-soft: #b6a88d;
+      --rule: #3b3224;
+      --accent: #d9a05b;
+      --accent-2: #9dbfa1;
+      --gold: #d9b26a;
+      --wash: rgba(255, 246, 220, 0.03);
+      --shadow: none;
+    }
+    body {
+      background:
+        radial-gradient(1100px 500px at 10% -10%, rgba(120, 90, 45, 0.12), transparent 60%),
+        var(--paper);
+    }
+    .notice { background: var(--paper-2); }
+  }
+  /* Shared map background */
+  @media screen {
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 236, 218, 0.82), rgba(244, 236, 218, 0.82)),
+        url("arakay-and-the-black-desert.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .notice, .table-wrap, .scene-nav a, .pill, .tag, h3.place .tag, h3.person .tag, h3.faction .tag, .rule-id, figure.map, figure.map a, figure.scene {
+      background: rgba(251, 247, 236, 0.70);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(20, 17, 12, 0.80), rgba(20, 17, 12, 0.80)),
+        url("arakay-and-the-black-desert.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .notice, .table-wrap, .scene-nav a, .pill, .tag, h3.place .tag, h3.person .tag, h3.faction .tag, .rule-id, figure.map, figure.map a, figure.scene {
+      background: rgba(20, 17, 12, 0.55);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header class="masthead">
+    <p class="eyebrow">The Well of Frogs · Old-School Essentials</p>
+    <h1>Session 5: The Frog in the Well</h1>
+    <p class="lede">A plain outline of what happened, who was there, and what was learned, taken from the raw notes of 2026-12-06. What is still open is marked <code>[?]</code> and gathered in <strong>Unresolved</strong> at the end. Room numbers follow the 2026-12-06 undercroft plan.</p>
+    <p class="meta">
+      <span class="pill">draft</span>
+      <span>updated 2026-12-06</span>
+      <span class="sep"></span>
+      <span>10 scenes</span>
+      <span class="sep"></span>
+      <span>11 sections</span>
+      <span class="sep"></span>
+      <span>9 tables</span>
+    </p>
+  </header>
+
+  <div class="layout">
+
+    <main>
+
+      <section id="player-characters">
+        <h2>Player characters</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">PC</th><th scope="col">Player</th><th scope="col">Ancestry</th><th scope="col">Class and level</th><th scope="col">Notes from play</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Elowyn</td><td>Ian</td><td>Essanin elf, male</td><td>Thief 2</td><td>Sounds the pool with a 10 ft pole and reads the glint as coin; fires one arrow into the tentacled creature and puts it through its eye; criticals the frog for 4 and kills it; climbs the well rope with ease</td></tr>
+              <tr><td>Anglad the Faceless</td><td>Sebastian</td><td>Sabbatean</td><td>Fighter 1</td><td>Tends his wounds at the rest; is reluctant to kill the captive; his thrown spear goes wide; watches the pool from the stairs; is last up the rope and kills the captive there; buys black salt the next day</td></tr>
+              <tr><td>Bozz the Well Endowed</td><td>Max</td><td>Sabbatean</td><td>Fighter 1</td><td>Looks into the demon worshippers' room by infravision; pushes the captive through it; advises against poking the water; charges the frog for 3; sees a sculpture look at him and smile</td></tr>
+              <tr><td>Dagen</td><td>Jordan</td><td>Human</td><td>Ranger 1</td><td>Watches Ed go into the water; senses the approaching creature; baits it with a body; his sling hits for 2; goes up the rope first</td></tr>
+              <tr><td>Illiterate Ed</td><td>Alex</td><td>Half-elf</td><td>Magic User 1</td><td>Dives for the coin with a Fire Rock and the wand; spends two wand charges for 6; is bitten for 6 when the frog surfaces and is killed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ned the Lettered is met at the close of the session, at the Broken Wheel. He was not at the table and takes no share of the award; he starts at 1,419. Dio the hireling is with the party throughout.</p>
+      </section>
+
+      <section id="events">
+        <h2>Events in order</h2>
+
+        <nav class="scene-nav" aria-label="Scenes">
+          <a href="#scene-1">1 The rest and the bait</a>
+          <a href="#scene-2">2 The demon worshippers' room</a>
+          <a href="#scene-3">3 The pool chamber</a>
+          <a href="#scene-4">4 Ed goes into the water</a>
+          <a href="#scene-5">5 The coin</a>
+          <a href="#scene-6">6 The carrion crawler</a>
+          <a href="#scene-7">7 The climb out</a>
+          <a href="#scene-8">8 The watch at the well</a>
+          <a href="#scene-9">9 Ned the Lettered</a>
+          <a href="#scene-10">10 Kollaro's offer</a>
+        </nav>
+
+        <h3 id="scene-1">1. The rest and the bait</h3>
+        <ul>
+          <li>The session opens where Session 4 ended, at the junction after the rat fight, with the captive alive and tied.</li>
+          <li>The party rests. Anglad tends his own wounds; he is at 2 of 10 hit points after the rats.</li>
+          <li>The literator captive worsens as they rest. The notes call him plague ridden.</li>
+          <li>He begs for his life and offers to lead the party to a literator stash.</li>
+          <li>Bozz does not believe him and is ready to execute him.</li>
+          <li>Anglad is reluctant to end his life too quickly.</li>
+          <li>Ed proposes using him as trap bait, and the party agrees.</li>
+          <li>Dio watches in quiet horror.</li>
+          <li>The party agrees to go to the demon worshippers' room.</li>
+        </ul>
+
+        <h3 id="scene-2">2. The demon worshippers' room</h3>
+        <ul>
+          <li>Bozz looks into the room first. His infravision shows no heat signatures.</li>
+          <li>He can make out a space 15 ft by 20 ft, 25 ft deep, with a set of stairs leading down to the left, which the notes call east. There is no furniture.</li>
+          <li>Bozz pushes the captive into the room. No trap fires.</li>
+          <li>The party follows.</li>
+          <li>Light shows the walls glistening, carved with reliefs of many frogs. There are patches of greyish-green moss.</li>
+        </ul>
+
+        <h3 id="scene-3">3. The pool chamber</h3>
+        <ul>
+          <li>A wide stair, 10 ft across, leads into a room 10 ft by 15 ft with an arched, domed ceiling.</li>
+          <li>Faded paintings and frescos run along the walls: robed figures travelling around a pool of water.</li>
+          <li>The water inside the rectangular well is dark green and murky.</li>
+          <li>Elowyn produces a 10 ft pole and sounds the water with it. Where the pole came from is not recorded.</li>
+          <li>Ed and Dagen watch him sound it, Dio shines the lantern in, Anglad watches from the stairs, and Bozz looks closely at the frescos.</li>
+          <li>The lantern light shows metallic glints at the bottom, about 10 ft down. Elowyn recognises coins.</li>
+          <li>The frescos repeat one pattern: dark green robed figures pouring money into the well, and a horned, frog-like creature lying below the water. The creature resembles the frog statue on the city's well.</li>
+          <li>Bozz advises against poking the water, for fear of waking the frog. Ed decides to dive.</li>
+        </ul>
+
+        <h3 id="scene-4">4. Ed goes into the water</h3>
+        <ul>
+          <li>Ed is tied with a rope and goes in with a Fire Rock in one hand and the wand of magic missiles in the other.</li>
+          <li>The water is slimy and lukewarm. He reaches the bottom with ease and stays at the edge of the light.</li>
+          <li>He swims carefully around the corners of the well, looking for another exit.</li>
+          <li>His infravision shows a cold, bulky, frog-shaped, horned shadow in the corner of the well, under the stone lip. He does not hesitate.</li>
+          <li>Round 1, the party wins initiative. Ed spends two wand charges and pulls on the rope at the same time, for 6 damage in all. The frog creature lunges to bite him and misses.</li>
+          <li>Round 2, the frog wins initiative. It lunges again and misses. The party pulls Ed out of the water. He reeks of frog piss.</li>
+          <li>Round 3, the party wins initiative. Ed tells them what is down there and the party debates. The horned frog demon surfaces and bites Ed again, hitting for 6 damage and taking his head. <strong>Ed is dead.</strong></li>
+          <li>Round 4, the frog wins initiative. It leaps at Dagen to bite him and is blocked. Anglad throws a spear and it goes wide. Bozz charges and hits for 3 damage, a low roll rather than any resistance. Dagen's short sword hits for 4 and black ooze runs from its side. Elowyn criticals for 4 and skewers it, ending it.</li>
+        </ul>
+
+        <h3 id="scene-5">5. The coin</h3>
+        <ul>
+          <li>The party turns to the pool.</li>
+          <li>Over many trips to and from the water they collect <strong>26 pp, 659 gp, 843 sp and 38 cp</strong>. The raw notes record 678 gp, 823 sp and 26 pp; the official figures supersede them.</li>
+          <li>The notes add that this frog is not the humanoid monster that stalks the neighbourhood, which has yellow eyes and claws.</li>
+        </ul>
+
+        <h3 id="scene-6">6. The carrion crawler</h3>
+        <ul>
+          <li>The party rests and debates whether to go on, a man down and Anglad wounded. The captive worsens.</li>
+          <li>Dagen senses a creature approaching.</li>
+          <li>A 3 ft, dog-like creature comes on. Purplish tentacles reach from its head, and it scuttles about, searching. It is a <a href="bestiary.html#carrion-crawler">carrion crawler</a>, identified by Ian on 2026-12-06.</li>
+          <li>Dagen moves a body to bait it at the bottom of the stairs.</li>
+          <li>Round 1, the party wins initiative. Elowyn's arrow hits for 2 and pierces its eye. Dagen's sling hits for 2.</li>
+          <li>The creature comes on anyway. Its tentacles cling to the frog carcass and it pulls it toward its maw.</li>
+          <li>It is 9 ft long, with short, chitinous legs. Even Dagen does not know what it is.</li>
+          <li>Round 2, the party wins initiative. The party agrees to get out.</li>
+          <li>The creature is not interested in eating the frog. It sniffs the air near the party, then is drawn to Ed's headless corpse.</li>
+          <li>The party leaves.</li>
+        </ul>
+
+        <h3 id="scene-7">7. The climb out</h3>
+        <ul>
+          <li>The party agrees to leave by the well.</li>
+          <li>The rat tunnel leads into more constructed work. A large oaken door with corroded bronze fittings is opened by the captive.</li>
+          <li>At the lip of the well a dark, hidden rope runs down to the floor of the well.</li>
+          <li>Dagen goes up first and seems safe.</li>
+          <li>As Bozz comes up he sees a sculpture look at him and smile.</li>
+          <li>Dio is hauled up by the other two.</li>
+          <li>Elowyn climbs with ease.</li>
+          <li>Anglad hears the scuttling legs of the creature. He murders the literator and climbs the rope with ease.</li>
+          <li>On the way up, with his infravision, Anglad sees the creature eating the literator. At the edge of his climb he sees more frog-like creatures at the bottom.</li>
+        </ul>
+
+        <h3 id="scene-8">8. The watch at the well</h3>
+        <ul>
+          <li>Standing around the edge of the well, the party hears hob-nailed boots from the far side of the plaza, in the direction of the Barking Dogs.</li>
+          <li>The city guard comes on, a dozen or so, with shields, spears, chainmail and crossbows.</li>
+          <li>The leader wears scalemail and a tasselled helm.</li>
+          <li>The party is shaken down for 12 gp, 3 gp each.</li>
+          <li>The party goes to sleep for the night at the Broken Wheel.</li>
+        </ul>
+
+        <h3 id="scene-9">9. Ned the Lettered</h3>
+        <ul>
+          <li>At the Broken Wheel the party meets Ned the Lettered.</li>
+          <li>The notes say his silence speaks volumes, and that through sheer presence alone the party brings him in.</li>
+          <li>Nothing else about him is recorded: not who he is, not what he wants, not whether he joins.</li>
+        </ul>
+
+        <h3 id="scene-10">10. Kollaro's offer</h3>
+        <ul>
+          <li>The next day Anglad spends 30 gp on black salt and rubs it into his wound. It stings terribly and heals one hit point.</li>
+          <li>Anglad stays at the inn. The others go to the merchant quarter to turn the coin into gems.</li>
+          <li>Dio acquires the drawing of Orlando fighting the monster. Looked at again, the monster seems fuzzy, clawed and with a tail.</li>
+          <li>Coming back from the gemcutter, a group of barbers surrounds the party with Kollaro.</li>
+          <li>Kollaro has a job offer.</li>
+          <li>They follow him through a ruined storefront, past a ransacked bookcase, into a windowless room.</li>
+        </ul>
+      </section>
+
+      <section id="money">
+        <h2>Money</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Platinum pieces</td><td>26 pp</td><td>From the pool in room 13</td></tr>
+              <tr><td>Gold pieces</td><td>659 gp</td><td>From the pool in room 13</td></tr>
+              <tr><td>Silver pieces</td><td>843 sp</td><td>From the pool in room 13</td></tr>
+              <tr><td>Copper pieces</td><td>38 cp</td><td>From the pool in room 13</td></tr>
+              <tr><td>Black salt</td><td>30 gp</td><td>Spent by Anglad at the inn the next day</td></tr>
+              <tr><td>City guard</td><td>12 gp</td><td>Paid at the well, 3 gp each</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>All of it, 26 pp, 659 gp, 843 sp and 38 cp, was condensed into gems at the merchant quarter and the party carries them. How they are itemised is not recorded. See <a href="party-funds.html">Party Funds</a> for the ledger.</p>
+      </section>
+
+      <section id="items">
+        <h2>Items seen or gained</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The haul from the pool: 26 pp, 659 gp, 843 sp and 38 cp</td><td>Gained, then converted</td><td>All of it turned into gems at the merchant quarter</td></tr>
+              <tr><td>A Fire Rock</td><td>Used</td><td>Ed carries it into the water in one hand</td></tr>
+              <tr><td>The wand of magic missiles</td><td>Carried</td><td>Ed's, then Ned's; fading, five charges used; command word "Shras"</td></tr>
+              <tr><td>Ed's book</td><td>Recovered</td><td>Holds Hold Portal; comes out with Ed's gear and is now Ned's</td></tr>
+              <tr><td>The Archivist's spellbook</td><td>Recovered</td><td>Comes out with Ed's gear and is now Ned's</td></tr>
+              <tr><td>A rope</td><td>Used</td><td>Tied to Ed in the water, and used again on the climb</td></tr>
+              <tr><td>The hidden rope at the well</td><td>Used</td><td>Already there; runs from the lip down to the floor</td></tr>
+              <tr><td>Black salt</td><td>Bought</td><td>30 gp; rubbed into Anglad's wound, stings, heals 1 hit point</td></tr>
+              <tr><td>A body</td><td>Used</td><td>Dagen moves one to bait the tentacled creature</td></tr>
+              <tr><td>The drawing of Orlando fighting the monster</td><td>Produced</td><td>Dio has it; how he got it is a complete mystery</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ed's body is left in the undercroft. His gear came out with the party, which Ned's sheet records.</p>
+      </section>
+
+      <section id="information">
+        <h2>Information gained</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Claim</th><th scope="col">Source in play</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The captive offers to lead the party to a literator stash</td><td>The captive, begging</td><td>Offered under duress</td></tr>
+              <tr><td>The captive is plague ridden and getting worse</td><td>The party</td><td>Seen</td></tr>
+              <tr><td>The room below has no furniture and no occupants</td><td>Bozz, by infravision</td><td>Seen</td></tr>
+              <tr><td>The walls are carved with frog reliefs and patched with grey-green moss</td><td>The party, by lantern</td><td>Seen</td></tr>
+              <tr><td>The frescos show robed figures pouring money into a well</td><td>The party</td><td>Seen</td></tr>
+              <tr><td>A horned frog-like creature is painted below the water</td><td>The party</td><td>Seen</td></tr>
+              <tr><td>The painted creature looks like the frog statue on the city well</td><td>The party</td><td>Compared</td></tr>
+              <tr><td>There are coins about 10 ft down</td><td>Elowyn, by lantern</td><td>Seen</td></tr>
+              <tr><td>This frog is not the humanoid monster that stalks the neighbourhood, which has yellow eyes and claws</td><td>The party</td><td>Stated in the notes</td></tr>
+              <tr><td>The frog they killed is not the Splinterer</td><td>Ian, 2026-12-06</td><td>Confirmed out of play</td></tr>
+              <tr><td>There are more frog-like creatures at the bottom of the well</td><td>Anglad, on the ascent</td><td>Seen</td></tr>
+              <tr><td>A sculpture looked at Bozz and smiled</td><td>Bozz</td><td>Seen</td></tr>
+              <tr><td>The city guard number about a dozen</td><td>The party</td><td>Estimated</td></tr>
+              <tr><td>The guard leader wears scalemail and a tasselled helm</td><td>The party</td><td>Seen</td></tr>
+              <tr><td>Anglad hears the creature's legs before he kills the captive</td><td>Anglad</td><td>Heard</td></tr>
+              <tr><td>Ned the Lettered is brought in without a word</td><td>The party</td><td>Experienced</td></tr>
+              <tr><td>Black salt, rubbed into a wound, stings and heals 1 hit point</td><td>Anglad</td><td>Used</td></tr>
+              <tr><td>The drawing of Orlando fighting the monster shows something fuzzy, clawed and with a tail</td><td>Dio</td><td>Shown</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rumours">
+        <h2>Rumours heard</h2>
+        <p>Nothing new came to the party as a rumour this session. The two below are the only claims of that kind.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Rumour</th><th scope="col">Source</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>There is a literator stash down here, and the captive can lead them to it</td><td>The captive</td><td>Offered under duress; never reached</td></tr>
+              <tr><td>The humanoid monster of the neighbourhood is a different creature, with yellow eyes and claws</td><td>The party, after the fight</td><td>Held; the monster stays unaccounted for</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="people">
+        <h2>People</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Who</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The Stairwell Captive</td><td>A literator; the Session 4 prisoner</td><td>Dead</td><td>Used as trap bait, led the party to the well, killed by Anglad on the ascent; never named</td></tr>
+              <tr><td>Ned the Lettered</td><td>A stranger at the Broken Wheel</td><td>Alive</td><td>Brought in; takes Ed's place and Ed's gear</td></tr>
+              <tr><td>The city guard</td><td>A dozen or so; a leader in scalemail and a tasselled helm</td><td>Alive</td><td>Take 12 gp at the well. They are the watch of a city held by Aldemek's Koradoshan mercenaries; whether these men were Koradoshans is not stated</td></tr>
+              <tr><td>Kollaro</td><td>Barber guild member</td><td>Alive</td><td>Surrounds the party with barbers and has a job offer</td></tr>
+              <tr><td>Dio</td><td>Hireling</td><td>Alive</td><td>Shines the lantern, is hauled up the rope, produces the drawing</td></tr>
+              <tr><td>The <a href="bestiary.html#horned-frog-demon">horned frog demon</a></td><td>The guardian in the pool; homebrewed</td><td>Dead</td><td>Not the Splinterer; it bit Ed's head off</td></tr>
+              <tr><td>The carrion crawler</td><td>A 9 ft scavenger, unknown to Dagen</td><td>Alive</td><td>Avoided; it feeds on Ed's body</td></tr>
+              <tr><td>The Splinterer</td><td>The well monster the urchins talk about</td><td>Unknown</td><td>Not the frog killed here; still out there</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="places">
+        <h2>Places</h2>
+        <p>Room numbers follow the <a href="undercroft-map-2026-12-06.png">2026-12-06 undercroft plan</a>, which also puts the Well of Frogs on the map for the first time, with its shaft running down to a chamber at the level of room 11.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Place</th><th scope="col">What it is</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>The junction</td><td>Where Session 4 ended, with the captive</td><td>The session opens here</td></tr>
+              <tr><td>Room 12, the demon worshippers' room</td><td>South of the long chamber; 15 by 20 ft, 25 ft deep, stairs down to the east, no furniture</td><td>The captive is pushed through it</td></tr>
+              <tr><td>Room 13, the well</td><td>10 by 15 ft under an arched dome; frog reliefs, frescos and a rectangular pool 10 ft down</td><td>Ed is killed here; the coin comes from here</td></tr>
+              <tr><td>The room below 13</td><td>A smaller room with a frog relief and a door, beyond the pool chamber</td><td>The notes do not describe entering it</td></tr>
+              <tr><td>The natural cavern, room 11</td><td>Where the rats came from, and the way west to the well shaft</td><td>Crossed on the way out</td></tr>
+              <tr><td>The foot of the Well of Frogs</td><td>A chamber at the level of room 11, with the shaft above it</td><td>The way out, up the hidden rope</td></tr>
+              <tr><td>The Well of Frogs</td><td>The city well in the Piazza dei Rospi, with its four frog statues</td><td>The party comes up here</td></tr>
+              <tr><td>The Piazza dei Rospi</td><td>The plaza around the well</td><td>The guard arrive here</td></tr>
+              <tr><td>The Broken Wheel</td><td>The party's lodging in the Old Quarter</td><td>Ned is met here</td></tr>
+              <tr><td>The merchant quarter</td><td>Where the coin is turned into gems</td><td>Anglad stays behind</td></tr>
+              <tr><td>The ruined storefront</td><td>Kollaro's way in, past a ransacked bookcase, to a windowless room</td><td>The session ends here</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="experience">
+        <h2>Experience awarded</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col">XP</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Feats of exploration: six minor feats at 199</td><td>1,194</td></tr>
+              <tr><td>Treasure</td><td>890</td></tr>
+              <tr><td>Enemies: 75 × 2</td><td>150</td></tr>
+              <tr><td>Party award</td><td>2,234</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">PC</th><th scope="col">Base</th><th scope="col">Bonus</th><th scope="col">Total</th><th scope="col">Running total</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Elowyn</td><td>447</td><td>+10% (44)</td><td>492</td><td>1,562</td></tr>
+              <tr><td>Anglad</td><td>447</td><td>+10% (44)</td><td>492</td><td>1,562</td></tr>
+              <tr><td>Bozz</td><td>447</td><td>+10% (44)</td><td>492</td><td>1,562</td></tr>
+              <tr><td>Dagen</td><td>447</td><td>+5% (22)</td><td>469</td><td>1,490</td></tr>
+              <tr><td>Ed</td><td>447</td><td>-20% (-89)</td><td>358</td><td>1,136</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The 2,234 party award is divided at 447 each. Ed takes the share for the session he was killed in. Elowyn, Anglad and Bozz add 10%, Dagen adds 5%, and Ed subtracts 20%. Elowyn passes 1,200 and is now a Thief 2; Ned starts at 1,419 with no bonus and takes no share. See <a href="experience.html">Experience</a> for the running totals.</p>
+      </section>
+
+      <section id="decisions">
+        <h2>Decisions made by the party</h2>
+        <ul>
+          <li>Kept the captive alive as bait rather than executing him.</li>
+          <li>Went to the demon worshippers' room, the way Session 4 left unexplored.</li>
+          <li>Pushed the captive in first, and followed when no trap fired.</li>
+          <li>Sent Ed into the water, against Bozz's advice.</li>
+          <li>Pulled Ed out, then stayed to fight the frog after he was killed.</li>
+          <li>Took the coin out of the pool over many trips.</li>
+          <li>Left rather than fight the tentacled creature.</li>
+          <li>Left Ed's body below.</li>
+          <li>Killed the captive on the ascent rather than bring him out.</li>
+          <li>Paid the guard and said nothing about the well.</li>
+          <li>Bought black salt, and kept Anglad at the inn while the coin was changed.</li>
+          <li>Followed Kollaro into the windowless room.</li>
+        </ul>
+      </section>
+
+      <section id="unresolved">
+        <h2>Unresolved at the end of the session</h2>
+        <ul>
+          <li><code>[?]</code> What black salt does, and whether 30 gp is its normal price.</li>
+          <li><code>[?]</code> Whether the rope at the well is a permanent route, and who put it there.</li>
+          <li><code>[?]</code> Who Ned the Lettered is, and why he came in without a word.</li>
+          <li><code>[?]</code> Who commands the city watch, and whether the 12 gp was a toll, a bribe or a fine.</li>
+          <li><code>[?]</code> What Kollaro's offer is. It is found out in Session 6.</li>
+          <li><code>[?]</code> What the Splinterer is, since the frog killed here was not it.</li>
+          <li><code>[?]</code> What the other frog-like creatures at the bottom of the well are.</li>
+          <li><code>[?]</code> Whether the carrion crawler's tentacles paralyse. It never touched anyone, so the table never found out.</li>
+          <li><code>[?]</code> What lies through the frog-relief door below room 13, which the party did not open.</li>
+          <li><code>[?]</code> How Dio came by the drawing of Orlando fighting the monster.</li>
+          <li><code>[?]</code> Who Mazarak is, and what the literators want with a Chandler.</li>
+          <li><code>[?]</code> Where Ed's body lies now, and what the creature has left of it.</li>
+          <li><code>[?]</code> What the four names on Mnarka's map mark: the Temple, the Warrior's shrine, the Hall of Stars and the Undead legion.</li>
+        </ul>
+      </section>
+
+    </main>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#player-characters">Player characters</a></li>
+        <li><a href="#events">Events in order</a></li>
+        <li><a href="#money">Money</a></li>
+        <li><a href="#items">Items seen or gained</a></li>
+        <li><a href="#information">Information gained</a></li>
+        <li><a href="#rumours">Rumours heard</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#experience">Experience awarded</a></li>
+        <li><a href="#decisions">Decisions made by the party</a></li>
+        <li><a href="#unresolved">Unresolved at the end of the session</a></li>
+      </ol>
+      <a class="top" href="#top">Back to top ↑</a>
+    </nav>
+
+  </div>
+</div>
+</body>
+</html>

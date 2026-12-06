@@ -208,11 +208,61 @@
 
   footer a:hover { color: var(--ink); }
 
+  .tenant {
+    display: grid;
+    grid-template-columns: 128px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .tenant-portrait {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    filter: grayscale(0.45) contrast(1.02) brightness(0.94);
+    box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.95);
+  }
+
+  .tenant-name {
+    margin: 0 0 6px;
+    font-size: clamp(1.6rem, 4.4vw, 2.15rem);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .tenant-line {
+    margin: 0 0 14px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .tenant-copy {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.85;
+    color: var(--ink-soft);
+  }
+
+  .epitaph {
+    margin: 36px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(210, 185, 130, 0.18);
+    max-width: 46ch;
+    text-align: center;
+    font-style: italic;
+    color: var(--muted);
+  }
+
   @media (max-width: 560px) {
     .page { padding: 34px 18px 64px; }
     .register { padding: 32px 20px 36px; }
     .register::after { inset: 5px; }
-    .empty-copy { font-size: 0.97rem; }
+    .tenant { grid-template-columns: 88px 1fr; gap: 18px; }
+    .tenant-portrait { width: 88px; height: 88px; }
     footer { letter-spacing: 0.12em; }
   }
 
@@ -242,11 +292,19 @@
   <main>
     <section class="register" aria-labelledby="register-title">
       <h2 id="register-title">The Register</h2>
-      <p class="empty-title">No tenants yet.</p>
-      <p class="empty-copy">No member of the party has fallen. When one does, their name will be set down here, with the session and the place where they fell.</p>
+      <article class="tenant">
+        <img class="tenant-portrait" src="illiterate-ed.png" alt="Illiterate Ed, a grey-bearded man in a gold robe with an open ledger">
+        <div>
+          <h3 class="tenant-name">Illiterate Ed</h3>
+          <p class="tenant-line">Half-Elf Magic User 1 &middot; Alex &middot; Session 5</p>
+          <p class="tenant-copy">He went into the water on a rope, looking for a way out, and found the horned frog waiting under the stone lip. Two charges of the wand went into it, and he was pulled back up. It came up after him, bit him for six, and took his head. He died at the edge of the pool. His body was left in the dark. His wand, his book and his Fire Rock came out with the party.</p>
+        </div>
+      </article>
+
+      <p class="epitaph">Killed by a frog, in a well the city calls cursed.</p>
     </section>
 
-    <p class="closing">The register is kept, and it is empty.</p>
+    <p class="closing">The register is kept. It has one name in it.</p>
   </main>
 
   <footer>
