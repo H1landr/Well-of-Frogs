@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 6: May Your Tusks Grow Tall · The Well of Frogs</title>
+<style>
+  :root {
+    --paper: #f4ecda;
+    --paper-2: #fbf7ec;
+    --ink: #241d14;
+    --ink-soft: #5f5342;
+    --rule: #d9c9a9;
+    --accent: #6b3a26;
+    --accent-2: #3f5b43;
+    --gold: #9a7228;
+    --wash: rgba(107, 58, 38, 0.035);
+    --shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 24px 48px -36px rgba(60, 40, 20, 0.5);
+    --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(255, 252, 240, 0.85), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(154, 114, 40, 0.07), transparent 55%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.62;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 44px 28px 72px;
+  }
+
+  /* Masthead */
+
+  .masthead {
+    max-width: 780px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.1rem, 5vw, 3.25rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+
+  .lede {
+    margin: 18px 0 0;
+    max-width: 66ch;
+    font-size: 1.04rem;
+    color: var(--ink-soft);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin: 18px 0 0;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  .meta .sep {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rule);
+  }
+
+  .pill {
+    padding: 2px 9px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    background: rgba(63, 91, 67, 0.06);
+  }
+
+  .notice {
+    margin: 26px 0 0;
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* Layout */
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 780px) 240px;
+    gap: 64px;
+    justify-content: space-between;
+    padding-top: 40px;
+  }
+
+  main { min-width: 0; }
+
+  /* Contents */
+
+  .toc {
+    align-self: start;
+    position: sticky;
+    top: 28px;
+    font-family: var(--sans);
+  }
+
+  .toc h2 {
+    margin: 0 0 12px;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    margin: 0;
+    padding: 6px 0 6px 26px;
+    position: relative;
+    border-bottom: 1px solid rgba(217, 201, 169, 0.45);
+  }
+
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 7px;
+    font-size: 10.5px;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .toc a { color: var(--ink-soft); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+
+  .toc .top {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+  }
+
+  /* Sections */
+
+  section { scroll-margin-top: 24px; }
+
+  h2 {
+    margin: 56px 0 0;
+    padding: 0 0 8px 14px;
+    border-left: 3px solid var(--accent);
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.52rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h2:first-child { margin-top: 0; }
+
+  h3 {
+    margin: 34px 0 8px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.005em;
+  }
+
+  p { margin: 14px 0; max-width: 68ch; }
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover { color: var(--gold); }
+
+  ul { margin: 14px 0; padding-left: 1.15rem; }
+  li { margin: 6px 0; max-width: 66ch; }
+  li::marker { color: var(--gold); }
+
+  /* Scene chips */
+
+  .scene-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0 6px;
+    font-family: var(--sans);
+    font-size: 11.5px;
+  }
+
+  .scene-nav a {
+    padding: 3px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .scene-nav a:hover { color: var(--accent); border-color: var(--gold); }
+
+  /* Tables */
+
+  .table-wrap {
+    margin: 18px 0 26px;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: 7px;
+    background: var(--paper-2);
+    box-shadow: var(--shadow);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  th, td {
+    padding: 9px 13px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid rgba(217, 201, 169, 0.55);
+  }
+
+  thead th {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 2px solid var(--rule);
+    white-space: nowrap;
+  }
+
+  tbody tr:nth-child(even) { background: var(--wash); }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  td:first-child { font-weight: 600; color: var(--ink); }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  tr.total td {
+    font-weight: 700;
+    border-top: 2px solid var(--rule);
+    background: rgba(154, 114, 40, 0.06);
+  }
+
+  /* Footer */
+
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  footer p { margin: 0; max-width: 70ch; }
+
+  /* Responsive */
+
+  @media (max-width: 980px) {
+    .page { padding: 32px 20px 56px; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 28px; }
+    .toc { position: static; order: -1; padding: 0 0 28px; }
+    .toc ol { columns: 2; column-gap: 28px; }
+    .masthead { max-width: none; }
+  }
+
+  @media (max-width: 560px) {
+    .toc ol { columns: 1; }
+    h2 { margin-top: 42px; }
+  }
+
+  /* Print */
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .page { max-width: none; padding: 0; }
+    .toc, .notice { display: none; }
+    .table-wrap { box-shadow: none; }
+    th, td, tr { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+    h2 { break-after: avoid; }
+  }
+
+  /* Dark */
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #14110c;
+      --paper-2: #1c1811;
+      --ink: #e9e0ca;
+      --ink-soft: #b6a88d;
+      --rule: #3b3224;
+      --accent: #d9a05b;
+      --accent-2: #9dbfa1;
+      --gold: #d9b26a;
+      --wash: rgba(255, 246, 220, 0.03);
+      --shadow: none;
+    }
+    body {
+      background:
+        radial-gradient(1100px 500px at 10% -10%, rgba(120, 90, 45, 0.12), transparent 60%),
+        var(--paper);
+    }
+    .notice { background: var(--paper-2); }
+  }
+  /* Shared map background */
+  @media screen {
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(244, 236, 218, 0.82), rgba(244, 236, 218, 0.82)),
+        url("arakay-and-the-black-desert.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .notice, .table-wrap, .scene-nav a, .pill, .tag, h3.place .tag, h3.person .tag, h3.faction .tag, .rule-id, figure.map, figure.map a, figure.scene {
+      background: rgba(251, 247, 236, 0.70);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+  }
+  @media screen and (prefers-color-scheme: dark) {
+    body {
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(rgba(20, 17, 12, 0.80), rgba(20, 17, 12, 0.80)),
+        url("arakay-and-the-black-desert.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+    }
+    .notice, .table-wrap, .scene-nav a, .pill, .tag, h3.place .tag, h3.person .tag, h3.faction .tag, .rule-id, figure.map, figure.map a, figure.scene {
+      background: rgba(20, 17, 12, 0.55);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+  }
+  .back { margin: 0 0 16px; font-family: var(--sans); font-size: 12px; }
+  .back a { color: var(--accent-2); text-decoration: none; border-bottom: 1px dotted currentColor; }
+  .back a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+<div class="page" id="top">
+
+  <header class="masthead">
+    <p class="eyebrow">The Well of Frogs · Old-School Essentials</p>
+    <p class="back"><a href="index.html">← Campaign home</a></p>
+    <h1>Session 6: May Your Tusks Grow Tall</h1>
+    <p class="lede">A plain record of what happened, who was there, and what was learned, taken from the raw notes supplied on 2026-12-13. What is still open is marked <code>[?]</code> and gathered in <strong>Unresolved</strong> at the end. The session runs from Arakay's market street to the Hall of Stars below the Barking Dogs, then into the tunnels and across the well. Session 5 is in its own outline. The title comes from the words at the door as the waiting Sabbatean enters: "May his tusks grow tall."</p>
+    <p class="meta">
+      <span class="pill">draft</span>
+      <span>updated 2026-12-13</span>
+      <span class="sep"></span>
+      <span>10 scenes</span>
+      <span class="sep"></span>
+      <span>11 sections</span>
+      <span class="sep"></span>
+      <span>8 tables</span>
+    </p>
+  </header>
+
+  <div class="layout">
+
+    <main>
+
+<section id="player-characters">
+<h2>Player characters</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">PC</th>
+<th scope="col">Player</th>
+<th scope="col">Ancestry</th>
+<th scope="col">Class and level</th>
+<th scope="col">Notes from play</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elowyn</td>
+<td>Ian</td>
+<td>Essanin elf, male</td>
+<td>Thief 2</td>
+<td>Goes down the well on the rope, fails, sees runes, reads them and is blinded by a bright light; crosses with the party after a plan is worked out</td>
+</tr>
+<tr>
+<td>Anglad the Faceless</td>
+<td>Sebastian</td>
+<td>Sabbatean</td>
+<td>Fighter 1</td>
+<td>Approaches the blue-robed guard and asks about the Collector; asks Drix about Vix</td>
+</tr>
+<tr>
+<td>Bozz the Well Endowed</td>
+<td>Max</td>
+<td>Sabbatean</td>
+<td>Fighter 1</td>
+<td>Foams at the mouth trying to restrain himself while the skeletons talk</td>
+</tr>
+<tr>
+<td>Dagen</td>
+<td>Jordan</td>
+<td>Human</td>
+<td>Ranger 1</td>
+<td>Crosses the well with some incident</td>
+</tr>
+<tr>
+<td>Ned the Lettered</td>
+<td>Alex</td>
+<td>Human per his sheet; the notes call him a half-elf</td>
+<td>Magic User 1</td>
+<td>Throws rations to the rats in the natural cavern, drawing them off so the party can cross</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The notes give the players as Alex, Sebastian, Ian, Jordan and Max, with the handles Tristram, Besnoel, H1lander, Jorsundr and Agoriago. They also spell Elowyn as "Eowyn" in the player list. The archive uses the canonical spellings.</p>
+</section>
+
+<section id="events-in-order">
+<h2>Events in order</h2>
+<nav class="scene-nav" aria-label="Scenes">
+<a href="#scene-1">1 Kollaro&#x27;s offer</a>
+<a href="#scene-2">2 The plaza and the Petrified Bards</a>
+<a href="#scene-3">3 The Chül&#x27;s wares</a>
+<a href="#scene-4">4 The Barking Dogs and the cellar</a>
+<a href="#scene-5">5 The waiting room below</a>
+<a href="#scene-6">6 The Hall of Stars and the Collector</a>
+<a href="#scene-7">7 The old man with the rat skulls</a>
+<a href="#scene-8">8 The three skeletons</a>
+<a href="#scene-9">9 Crossing the well</a>
+<a href="#scene-10">10 The new door</a>
+</nav>
+<h3 id="scene-1">1. Kollaro&#x27;s offer</h3>
+<ul>
+<li>Kollaro has a job. The party follows him through a ruined storefront, past a ramshackle bookcase, into a windowless room.
+</li>
+<li>The offer is <strong>200 gp each</strong> if the party can find the <strong>Chandler warehouse beneath the well</strong>.
+</li>
+<li>Kollaro suggests the party contact the Collector, through the Barking Dog.
+</li>
+<li>He gives them a sack of lotus coal, <strong>20 pieces</strong>.
+</li>
+<li><code>[?]</code> Whether "beneath the well" means the Well of Frogs or another well in the tunnels.
+</li>
+</ul>
+<h3 id="scene-2">2. The plaza and the Petrified Bards</h3>
+<ul>
+<li>The party returns to the plaza looking for the Chül.
+</li>
+<li>A group of poor performers, <strong>The Petrified Bards</strong>, is on the corner of the market street.
+</li>
+<li>They give an excellent performance and gather a decent crowd.
+</li>
+</ul>
+<h3 id="scene-3">3. The Chül&#x27;s wares</h3>
+<ul>
+<li>At the Chül's blanket:
+<ul>
+<li>A <strong>lapis lazuli cat necklace</strong>, blessed by the cat goddess <strong>Pesha</strong>, at <strong>125 gp</strong>.</li>
+<li>A <strong>bar of green metal</strong>, called <strong>Abyssal ire</strong>; when made into shavings it can "enhance magical ability", at <strong>200 gp</strong>.</li>
+<li>A <strong>strange metal curled utensil</strong>, a key for magical locks, used to break the wards that protect them, at <strong>300 gp</strong>.</li>
+<li><strong>Parchment pages</strong> and an <strong>expensive rock</strong>, not special; the pages are literally parchment.</li>
+</ul>
+</li>
+<li>The party buys the <strong>necklace and the "key" for 307 gp</strong>.
+</li>
+<li>There are <strong>nine</strong> cats; <strong>four</strong> of them follow the party for a few minutes. The city is full of cats and there is nothing unusual about them.
+</li>
+<li>The nine cats are ordinary city cats; four follow for a few minutes and are not connected to the necklace.
+</li>
+</ul>
+<h3 id="scene-4">4. The Barking Dogs and the cellar</h3>
+<ul>
+<li>The party regroups and heads to the Barking Dog.
+</li>
+<li>The inside of the tavern was once an arena; broken weapons adorn the bar.
+</li>
+<li>They pay the fare, the bag of 20 lotus coal Kollaro gave them, and head into the bar's cellar.
+</li>
+<li>The cellar appears to be the old arena's bloodworks, where the gladiators were kept.
+</li>
+<li>The tavern master reveals a spiral staircase down and says the Collector can be found at the bottom.
+</li>
+<li>The fare is the bag of 20 lotus coal Kollaro gave the party.
+</li>
+</ul>
+<h3 id="scene-5">5. The waiting room below</h3>
+<ul>
+<li>The bottom of the stair is a well-lit, wide area lined with benches, with a pair of large, ornate double doors.
+</li>
+<li>An armoured figure sits on one bench, and a figure in blue robes stands by the doors.
+</li>
+<li>The armoured one is a Sabbatean in scalemail, somewhat cobbled from other pieces.
+</li>
+<li>The man in blue robes is <strong>Vinikius</strong>; he has curved swords and guards the double doors.
+</li>
+<li>Anglad approaches the blue-robed man and asks about the Collector. He says the Collector is behind the double doors, in the <strong>Hall of Stars</strong>, and notes that the other Sabbatean is waiting in line ahead of the party.
+</li>
+<li>The Sabbatean does not share much. He enters the Hall of Stars, and the door shuts behind him. The notes add, "May his tusks grow tall."
+</li>
+<li><code>[?]</code> The Sabbatean's name and business.
+</li>
+</ul>
+<h3 id="scene-6">6. The Hall of Stars and the Collector</h3>
+<ul>
+<li>The party is let into the Hall of Stars. Orbs float and hang from the arched ceiling.
+</li>
+<li>Small humanoid creatures scurry on the other side of the room from their cages. They are pale-skinned, child-like, with black eyes.
+</li>
+<li>Past her menagerie, sat atop a large couch, is the Collector.
+</li>
+<li>The party offers information about the last Chandler. They cannot produce his name, and she is not interested.
+</li>
+<li>The Collector is interested in the <strong>taxidermised pygmy boulet</strong> and would provide more information on its return.
+</li>
+<li>She says the <strong>Danarosa child</strong> may be in the <strong>north-east sector of the dungeon</strong>. The notes spell the name Denarosa; Orlando is the only Danarosa child.
+</li>
+<li><strong>Vinikius</strong>, the blue-robed guard, may be willing to lead the party to the dungeon from her entrance.
+</li>
+<li>The party is herded out of the Hall of Stars.
+</li>
+<li>The taxidermised pygmy boulet is in <strong>location 4</strong> on the undercroft map, the taxidermied animals room south of the domed hall.
+</li>
+<li>Vinikius is the blue-robed guard who let the party in to see the Collector.
+</li>
+<li><code>[?]</code> What the small humanoids are, and why they are caged.
+</li>
+<li><code>[?]</code> What "her entrance" means, and where it leads.
+</li>
+</ul>
+<h3 id="scene-7">7. The old man with the rat skulls</h3>
+<ul>
+<li>The party heads down a long hallway, deciding to cross the well. They are immediately distracted by a door and investigate.
+</li>
+<li>The door is kicked in. They terrify an old man holding a lantern and a bundle.
+</li>
+<li>After a brief chat, he says he has been waiting for a few days.
+</li>
+<li>His bundle is full of <strong>painted rat skulls</strong>. The party tells him to go and seek out the Collector.
+</li>
+<li><code>[?]</code> His name, and why he has the skulls.
+</li>
+<li><code>[?]</code> Whether the painted rat skulls connect to the "rat skulls" cave on the 2026-12-13 plan.
+</li>
+</ul>
+<h3 id="scene-8">8. The three skeletons</h3>
+<ul>
+<li>Proceeding to the well, the party sees a trio of skeletons hanging from the wall: one human, one dwarf, and one lizard humanoid.
+</li>
+<li>They investigate the skeletons for a while.
+</li>
+<li>The human skeleton introduces himself as <strong>Vix</strong>, perfectly normal.
+</li>
+<li>The lizard introduces himself as <strong>Grix</strong>, and says Vix is a murderer.
+</li>
+<li>Anglad asks the dwarf skeleton, <strong>Drix</strong>, about the human. Drix says he should not be trusted.
+</li>
+<li>Elowyn says they are probably from the <strong>Undead Legion</strong>. The skeletons start clapping and whooping at the mention.
+</li>
+<li>Bozz foams at the mouth trying to restrain himself.
+</li>
+<li>The skeletons all talk about how they can lead the party to gold if they are freed. The party decides to move on.
+</li>
+<li><code>[?]</code> Whether the skeletons are actually from the Undead Legion.
+</li>
+<li><code>[?]</code> Why Bozz foams at the mouth.
+</li>
+<li><code>[?]</code> What freeing the skeletons would do.
+</li>
+</ul>
+<h3 id="scene-9">9. Crossing the well</h3>
+<ul>
+<li>The party tries to cross the well. First they send Elowyn down on the rope, aiming to have him kick off the wall to the other side.
+</li>
+<li>Elowyn fails his check and sees some runes in front of him. Reading them, he is suddenly covered in a bright light, blinding him.
+</li>
+<li>Dagen manages to get across with some incident.
+</li>
+<li>The party discusses a plan to cross the well: doors, knots, rope and so on.
+</li>
+<li>They cross without incident. Ned throws rations to the rats in the natural cavern; the rats take the bait, and the party crosses while they are distracted.
+</li>
+<li><code>[?]</code> Whether Elowyn's blindness persists after the session, and for how long.
+</li>
+<li><code>[?]</code> What the runes are and what triggered them.
+</li>
+</ul>
+<h3 id="scene-10">10. The new door</h3>
+<ul>
+<li>Passing where the party previously interrogated a prisoner, they find a door they did not enter before.
+</li>
+<li>The party stops to rest at location 9 on the undercroft map. The notes end here.
+</li>
+<li><code>[?]</code> What is behind the door.
+</li>
+</ul>
+</section>
+
+<section id="money">
+<h2>Money</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Amount</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kollaro's offer</td>
+<td>200 gp each</td>
+<td>Contingent on finding the Chandler warehouse beneath the well; not paid in the notes</td>
+</tr>
+<tr>
+<td>Kollaro's lotus coal</td>
+<td>20 pieces</td>
+<td>A gift from Kollaro; paid as the fare to go down to the Collector</td>
+</tr>
+<tr>
+<td>Lapis cat necklace</td>
+<td>125 gp asking</td>
+<td>Bought with the key for 307 gp in total</td>
+</tr>
+<tr>
+<td>Magical key</td>
+<td>300 gp asking</td>
+<td>Bought with the necklace for 307 gp in total</td>
+</tr>
+<tr>
+<td>Necklace and key together</td>
+<td>307 gp paid</td>
+<td>The only payment recorded in the session, deducted from the party's total funds</td>
+</tr>
+<tr>
+<td>Green metal bar, Abyssal ire</td>
+<td>200 gp asking</td>
+<td>Seen, not bought</td>
+</tr>
+<tr>
+<td>Parchment pages and expensive rock</td>
+<td>Not stated</td>
+<td>Seen, not bought</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>No other coin is counted. The party's existing funds are the Session 5 gems on the treasure ledger. The 307 gp is deducted from that party total; the remainder is not itemised. No running purse is written into this page.</p>
+</section>
+
+<section id="items-seen-or-gained">
+<h2>Items seen or gained</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Item</th>
+<th scope="col">Status</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lapis Lazuli Cat Necklace</td>
+<td>Bought; Ned's</td>
+<td>Blessed by the cat goddess Pesha; 125 gp asking; bought with the key for 307 gp. See the item page</td>
+</tr>
+<tr>
+<td>Magical key</td>
+<td>Bought; holder not stated</td>
+<td>A strange metal curled utensil; a key for magical locks, used to break the wards that protect them; 300 gp asking; part of the 307 gp purchase. See the item page</td>
+</tr>
+<tr>
+<td>Abyssal ire</td>
+<td>Seen; not bought</td>
+<td>A bar of green metal; shavings can "enhance magical ability"; 200 gp. See the green rod page</td>
+</tr>
+<tr>
+<td>Parchment pages and an expensive rock</td>
+<td>Seen; not bought</td>
+<td>The pages are not special; literally parchment</td>
+</tr>
+<tr>
+<td>Lotus coal</td>
+<td>Gained then spent</td>
+<td>20 pieces from Kollaro, paid as the fare to go down to the Collector. See the item page</td>
+</tr>
+<tr>
+<td>Nine cats</td>
+<td>Four follow for a few minutes</td>
+<td>The city is full of cats; there is nothing unusual about them</td>
+</tr>
+<tr>
+<td>Painted rat skulls</td>
+<td>Seen</td>
+<td>The old man's bundle</td>
+</tr>
+<tr>
+<td>Taxidermised pygmy boulet</td>
+<td>Sought by the Collector</td>
+<td>The party does not have it in the notes; the Collector offers more information on its return</td>
+</tr>
+<tr>
+<td>Floating orbs</td>
+<td>Seen</td>
+<td>Hang and float from the arched ceiling of the Hall of Stars</td>
+</tr>
+<tr>
+<td>Curved swords</td>
+<td>Seen</td>
+<td>Carried by the blue-robed guard at the double doors</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="information-gained">
+<h2>Information gained</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Fact or claim</th>
+<th scope="col">Source</th>
+<th scope="col">Certainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kollaro will pay 200 gp each for the Chandler warehouse beneath the well</td>
+<td>Kollaro</td>
+<td>Offered</td>
+</tr>
+<tr>
+<td>The Collector can be reached through the Barking Dog</td>
+<td>Kollaro</td>
+<td>Reported; confirmed by the visit</td>
+</tr>
+<tr>
+<td>The Collector's hall is the Hall of Stars, behind the double doors below the Barking Dogs</td>
+<td>The blue-robed guard; the visit</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>The lapis cat necklace is blessed by the cat goddess Pesha</td>
+<td>The Chül</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>Abyssal ire, shaved, can "enhance magical ability"</td>
+<td>The Chül</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>The key is for magical locks and breaks the wards that protect them</td>
+<td>The Chül</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>The fare to the Collector is the bag of 20 lotus coal</td>
+<td>The payment at the Barking Dogs</td>
+<td>Confirmed at the table</td>
+</tr>
+<tr>
+<td>Vinikius is the blue-robed guard at the double doors</td>
+<td>Ian, 2026-12-13</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>There are nine cats; four followed the party for a few minutes</td>
+<td>Observation</td>
+<td>Confirmed; nothing unusual</td>
+</tr>
+<tr>
+<td>The Collector is interested in the return of the taxidermised pygmy boulet</td>
+<td>The Collector</td>
+<td>Confirmed at the table</td>
+</tr>
+<tr>
+<td>The taxidermised pygmy boulet is in location 4 on the undercroft map, the taxidermied animals room south of the domed hall</td>
+<td>Ian, 2026-12-13</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>The Danarosa child may be in the north-east sector of the dungeon</td>
+<td>The Collector</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>Vinikius may lead the party to the dungeon from the Collector's entrance</td>
+<td>The Collector</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>The skeletons are Vix, Grix and Drix</td>
+<td>The skeletons</td>
+<td>Confirmed at the table</td>
+</tr>
+<tr>
+<td>The skeletons react to the name of the Undead Legion</td>
+<td>The skeletons; Elowyn</td>
+<td>Observed; whether they belong to it is unconfirmed</td>
+</tr>
+<tr>
+<td>The skeletons claim they can lead the party to gold if freed</td>
+<td>The skeletons</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>The well's runes can blind a reader with a bright light</td>
+<td>Elowyn's attempt</td>
+<td>Confirmed by the attempt</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="rumours-heard">
+<h2>Rumours heard</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Rumour</th>
+<th scope="col">Told by</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Collector's hall is below the Barking Dogs</td>
+<td>Kollaro; Mnarka's earlier account</td>
+<td>Confirmed: the party went down and met her</td>
+</tr>
+<tr>
+<td>The Danarosa child may be in the north-east sector of the dungeon</td>
+<td>The Collector</td>
+<td>Reported; untested</td>
+</tr>
+<tr>
+<td>The three skeletons are from the Undead Legion</td>
+<td>Elowyn's guess; the skeletons' reaction</td>
+<td>Reported; the skeletons reacted but did not confirm it plainly</td>
+</tr>
+<tr>
+<td>The skeletons can lead the party to gold if freed</td>
+<td>The skeletons</td>
+<td>Reported; untested</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="people">
+<h2>People</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Person</th>
+<th scope="col">Role</th>
+<th scope="col">Status after Session 6</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kollaro</td>
+<td>Barber guild member; merchant</td>
+<td>Alive</td>
+<td>Offers 200 gp each for the Chandler warehouse; suggests the Collector through the Barking Dog; gives 20 pieces of lotus coal</td>
+</tr>
+<tr>
+<td>The Chül (Batros)</td>
+<td>Trader</td>
+<td>Alive</td>
+<td>Sells the lapis cat necklace and the magical key for 307 gp; shows Abyssal ire and the parchment</td>
+</tr>
+<tr>
+<td>The Petrified Bards</td>
+<td>Street performers</td>
+<td>Unknown</td>
+<td>A troupe of poor performers on the corner of the market street; excellent performance, decent crowd</td>
+</tr>
+<tr>
+<td>Barking Dog</td>
+<td>Dwarven tavern master</td>
+<td>Alive</td>
+<td>The tavern was an arena; the cellar is the old bloodworks; reveals the spiral stair down to the Collector; takes the bag of 20 lotus coal as the fare</td>
+</tr>
+<tr>
+<td>Vinikius</td>
+<td>Blue-robed doorkeeper to the Hall of Stars; possible guide</td>
+<td>Alive; met</td>
+<td>Curved swords; tells Anglad the Collector is behind the double doors and that the other Sabbatean is ahead; the Collector names him as a possible guide</td>
+</tr>
+<tr>
+<td>The armoured Sabbatean</td>
+<td>Waiting petitioner</td>
+<td>Unknown</td>
+<td>Scalemail cobbled from other pieces; enters the Hall of Stars ahead of the party; says little</td>
+</tr>
+<tr>
+<td>The Collector</td>
+<td>Sorceress in the Hall of Stars</td>
+<td>Alive</td>
+<td>Met; wants the taxidermised pygmy boulet; gives the north-east sector lead and names Vinikius</td>
+</tr>
+<tr>
+<td>The old man</td>
+<td>Lantern-bearer with a bundle</td>
+<td>Unknown</td>
+<td>Waiting a few days; bundle of painted rat skulls; sent to the Collector</td>
+</tr>
+<tr>
+<td>Vix</td>
+<td>Human skeleton</td>
+<td>Undead</td>
+<td>Says he is "perfectly normal"; Grix calls him a murderer</td>
+</tr>
+<tr>
+<td>Grix</td>
+<td>Lizard-humanoid skeleton</td>
+<td>Undead</td>
+<td>Says Vix is a murderer</td>
+</tr>
+<tr>
+<td>Drix</td>
+<td>Dwarf skeleton</td>
+<td>Undead</td>
+<td>Says Vix should not be trusted</td>
+</tr>
+<tr>
+<td>The caged humanoids</td>
+<td>The Collector's menagerie</td>
+<td>Unknown</td>
+<td>Pale-skinned, child-like, black eyes; scurry on the other side of the room from their cages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="places">
+<h2>Places</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Place</th>
+<th scope="col">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kollaro's ruined storefront</td>
+<td>The party follows him through it, past a ramshackle bookcase, into a windowless room for the job offer</td>
+</tr>
+<tr>
+<td>The market street and plaza</td>
+<td>The Petrified Bards perform on the corner; the Chül's blanket is here</td>
+</tr>
+<tr>
+<td>The Barking Dogs</td>
+<td>Arena tavern; broken weapons on the bar; cellar is the old bloodworks; spiral stair down to the Collector; the fare is the bag of 20 lotus coal</td>
+</tr>
+<tr>
+<td>The waiting room below the Barking Dogs</td>
+<td>Well lit, wide, lined with benches; a pair of large ornate double doors</td>
+</tr>
+<tr>
+<td>The Hall of Stars</td>
+<td>The Collector's hall: floating orbs, caged pale humanoids, a menagerie, and a large couch</td>
+</tr>
+<tr>
+<td>The long hallway</td>
+<td>Leads from the Hall of Stars toward the well</td>
+</tr>
+<tr>
+<td>The well</td>
+<td>The party crosses it by rope and plan; Elowyn is blinded by runes</td>
+</tr>
+<tr>
+<td>The interrogation area</td>
+<td>The party passes where it previously interrogated a prisoner</td>
+</tr>
+<tr>
+<td>The new door</td>
+<td>A door the party did not enter before; they stop to rest at room 9</td>
+</tr>
+<tr>
+<td>Room 9</td>
+<td>The small chamber off the split path; where the party stops to rest at the end of the session</td>
+</tr>
+<tr>
+<td>The north-east sector of the dungeon</td>
+<td>Where the Collector says the Danarosa child may be</td>
+</tr>
+<tr>
+<td>The Chandler warehouse</td>
+<td>The job's target, beneath the well; not found in the notes</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="experience-awarded">
+<h2>Experience awarded</h2>
+<p>The referee's sheet for Session 6 gives a party total of <strong>1,012</strong>, and <strong>203</strong> per PC before the prime requisite bonus. See the award sheet and the XP ledger.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Component</th>
+<th scope="col">XP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feats of Exploration: Exploration, Hazard, Lore and Rumor (4 minor feats at 228)</td>
+<td>912</td>
+</tr>
+<tr>
+<td>Enemies: skeletons 60, rats 40 (the rats were distracted with rations, not killed)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Party total</td>
+<td>1,012</td>
+</tr>
+<tr>
+<td>Per PC, divided five ways, rounded</td>
+<td>203</td>
+</tr>
+<tr>
+<td>Elowyn, with +10% prime requisite</td>
+<td>223</td>
+</tr>
+<tr>
+<td>Anglad, with +10% prime requisite</td>
+<td>223</td>
+</tr>
+<tr>
+<td>Bozz, with +10% prime requisite</td>
+<td>223</td>
+</tr>
+<tr>
+<td>Dagen, with +5% prime requisite</td>
+<td>213</td>
+</tr>
+<tr>
+<td>Ned, with no bonus</td>
+<td>203</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The feats are "Explore the Hall of Stars", "Cross the well", "Meet the Collector" and "Learn more about the warehouse". The 228 is 2% of the party TXP of 11,400. The sheet's TXP column has Dagen at 2,500 against his character sheet's 2,250; the award is taken as the sheet made it.</p>
+</section>
+
+<section id="decisions-made-by-the-party">
+<h2>Decisions made by the party</h2>
+<ul>
+<li>Took Kollaro's job and the 200 gp each offer.
+</li>
+<li>Agreed to contact the Collector through the Barking Dog.
+</li>
+<li>Bought the lapis cat necklace and the magical key for 307 gp.
+</li>
+<li>Went to the Barking Dog, paid the fare, and descended the spiral stair.
+</li>
+<li>Asked the blue-robed guard about the Collector rather than forcing the doors.
+</li>
+<li>Offered the Collector information about the last Chandler, but could not name him.
+</li>
+<li>Accepted her leads: the taxidermised pygmy boulet, the north-east sector and Vinikius.
+</li>
+<li>Kicked in the old man's door and sent him to the Collector.
+</li>
+<li>Left the three skeletons hanging rather than freeing them.
+</li>
+<li>Sent Elowyn down the well first, then worked out a plan with doors, knots and rope.
+</li>
+<li>Crossed the well without further incident.
+</li>
+<li>Ned threw rations to the rats to draw them off.
+</li>
+<li>Stopped to rest at location 9 on the undercroft map.
+</li>
+<li>Found the new door; what they do about it is not recorded.
+</li>
+</ul>
+</section>
+
+<section id="unresolved-at-the-end-of-the-session">
+<h2>Unresolved at the end of the session</h2>
+<ul>
+<li>Where the Chandler warehouse is, and who the last Chandler is.
+</li>
+<li>What Vinikius's guidance will cost, and where the Collector's entrance leads.
+</li>
+<li>What is in the north-east sector, and whether Orlando is there.
+</li>
+<li>What the caged pale humanoids are, and why the Collector keeps them.
+</li>
+<li>Who the old man is, and why he carries painted rat skulls.
+</li>
+<li>Whether the three skeletons are Undead Legion, what freeing them would do, and why Bozz foamed at the mouth.
+</li>
+<li>Whether Elowyn's blindness persists, and what the runes were.
+</li>
+<li>What is behind the new door.
+</li>
+<li>How the party's remaining gems are itemised after the 307 gp deduction.
+</li>
+<li>What the Petrified Bards are doing in Arakay.
+</li>
+<li>Whether Ned is human or a half-elf; the notes' player list and his sheet disagree.
+</li>
+</ul>
+</section>
+
+    </main>
+
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#player-characters">Player characters</a></li>
+        <li><a href="#events-in-order">Events in order</a></li>
+        <li><a href="#money">Money</a></li>
+        <li><a href="#items-seen-or-gained">Items seen or gained</a></li>
+        <li><a href="#information-gained">Information gained</a></li>
+        <li><a href="#rumours-heard">Rumours heard</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#places">Places</a></li>
+        <li><a href="#experience-awarded">Experience awarded</a></li>
+        <li><a href="#decisions-made-by-the-party">Decisions made by the party</a></li>
+        <li><a href="#unresolved-at-the-end-of-the-session">Unresolved at the end of the session</a></li>
+      </ol>
+      <a class="top" href="#top">Back to top ↑</a>
+    </nav>
+
+  </div>
+</div>
+</body>
+</html>
